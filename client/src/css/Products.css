@@ -1,0 +1,26 @@
+/* רשת של 3 עמודות */
+.cart-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 30px;
+}
+
+/* כרטיס מוצר */
+.cartP {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    width: 100%;
+}
+
+/* תמונה גדולה – לפחות 200px */
+.imageProduct {
+    width:500;
+    height: 250px;           /* גובה גדול */
+    object-fit: cover;       /* חותך לפי פרופורציה */
+    display: block;
+}

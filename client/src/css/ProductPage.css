@@ -1,0 +1,99 @@
+src/css/Products.css
+
+.all-products { /* הקונטיינר הראשי של הלשונית */
+    position: relative; /* חיוני למיקום אבסולוטי של התפריט הנפתח */
+    display: inline-block; /* כדי שלא יתפוס את כל הרוחב, אלא רק את התוכן שלו */
+    direction: rtl; /* יישור מימין לשמאל */
+    font-family: 'Arial', sans-serif;
+    margin: 20px; /* מרווח כדי שלא ידבק לקצה הדף, אם הוא לא חלק מניווט */
+
+
+}
+.products-container {
+    display: flex;
+    flex-wrap: wrap; /* מאפשר למוצרים להתפרס על שורות חדשות */
+    justify-content: space-around; /* מרווח אחיד בין המוצרים */
+    padding: 20px; /* רווח פנימי */
+}
+
+.product-item {
+    text-align: center; /* מרכז טקסט */
+    margin: 10px; /* רווח בין פריט לפריט */
+    flex-basis: calc(25% - 20px); /* כל פריט יתפוס 25% מהשטח עם רווח מ-Flex */
+}
+
+
+.project-image {
+    width: 300px; /* רוחב התמונה החדש */
+    height: auto; /* שמירה על פרופורציות */
+    border-radius: 10px; /* פינות מעוגלות */
+    cursor: pointer; /* מצביע יד */
+    transition: transform 0.3s; /* מעבר חלק */
+}
+
+.project-image:hover {
+    transform: scale(1.05); /* הגדלה בעת ריחוף */
+}
+.tab-header {
+    /* סגנון ל"כותרת" הלשונית ("מוצרים") שרואים תמיד */
+    background-color: #f0f0f0; /* צבע רקע של הלשונית */
+    color: #333;
+    padding: 10px 20px;
+    cursor: default; /* סמן ברירת מחדל, כי הפעולה היא בריחוף לא בלחיצה */
+    border: 1px solid #ddd;
+    border-bottom: none; /* כדי שיתמזג עם התפריט הנפתח */
+    border-radius: 8px 8px 0 0; /* פינות עגולות רק למעלה */
+    display: flex;
+    justify-content: space-between; /* מרווח בין הטקסט לחץ */
+    align-items: center;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.tab-header:hover {
+    background-color: #e0e0e0; /* צבע רקע בריחוף */
+}
+
+.tab-header .arrow {
+    /* סגנון לאייקון החץ בתוך ה-tab-header */
+    margin-right: 10px; /* מרווח מהטקסט */
+    transition: transform 0.3s ease;
+}
+
+.tab-header .arrow.open {
+    /* סגנון לחץ כשהלשונית פתוחה - יסתובב כלפי מעלה */
+    transform: rotate(180deg);
+}
+
+.AllLinkProducts { /* שם הקלאס חייב להתאים ל-JSX החדש */
+    /* הקונטיינר של הקישורים הנפתחים */
+    position: absolute; /* ימוקם אבסולוטית יחסית ל-.all-products */
+    top: 100%; /* יתחיל בדיוק מתחת ל-tab-header */
+    right: 0; /* יתיישר לימין של הקונטיינר הראשי */
+    background-color: #fff; /* צבע רקע של התפריט הנפתח */
+    border: 1px solid #ddd;
+    border-top: none; /* כדי שיתמזג עם ה-tab-header */
+    border-radius: 0 0 8px 8px; /* פינות עגולות רק למטה */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 1000; /* ודא שהוא מעל תוכן אחר */
+    display: flex;
+    flex-direction: column; /* הקישורים יהיו אחד מתחת לשני */
+    min-width: 180px; /* רוחב מינימלי לתוכן הנפתח */
+    padding: 10px 0; /* ריווח פנימי עליון ותחתון */
+}
+
+.LinkProducts { /* שם הקלאס חייב להתאים ל-JSX החדש */
+    /* סגנון לכל קישור בתוך הלשונית הנפתחת */
+    text-decoration: none;
+    color: #555;
+    padding: 8px 20px;
+    white-space: nowrap; /* מונע שבירת שורה בטקסט הקישור */
+    transition: background-color 0.2s ease, color 0.2s ease;
+    text-align: right; /* יישור לימין */
+}
+
+.LinkProducts:hover {
+    background-color: #f0f0f0;
+    color: #007bff;
+}
+

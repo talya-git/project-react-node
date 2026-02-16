@@ -1,0 +1,125 @@
+
+.card {
+    background-color: #ffffff; /* רקע לבן לכרטיס */
+    border-radius: 12px; /* פינות מעוגלות עדינות */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* צל עדין למראה תלת ממדי */
+    padding: 2.5rem; /* ריווח פנימי גדול יותר */
+    max-width: 900px; /* רוחב מקסימלי לכרטיס */
+    width: 90%; /* רוחב יחסי בדפים קטנים */
+    display: flex;
+    flex-direction: column; /* ודא שהתוכן בכרטיס מסודר בעמודה */
+    align-items: center; /* מרכז פריטים בתוך הכרטיס */
+    justify-content: center;
+    text-align: center; /* מרכז טקסט בתוך הכרטיס */
+}
+
+/* התאמה לפריסת העמודות (flex-column) בתוך הכרטיס */
+.flex-column.md\:flex-row {
+    width: 100%; /* וודא שהפלקס תופס את כל הרוחב */
+    align-items: center; /* מרכז את העמודות גם ברמת ה-flex הראשי */
+    justify-content: center;
+}
+
+/* סטיילינג לכותרת H2 */
+h2 {
+    color: #333333; /* צבע כהה לכותרת */
+    margin-bottom: 2rem; /* רווח מתחת לכותרת */
+    font-size: 2.2rem; /* גודל פונט גדול יותר */
+    font-weight: 600; /* עובי פונט בינוני-בולד */
+}
+
+/* תוויות (Labels) לשדות הקלט */
+label {
+    color: #555555; /* צבע אפור כהה לתוויות */
+    font-weight: 500; /* עובי פונט בינוני */
+    font-size: 1.1rem; /* גודל פונט מעט גדול יותר */
+    text-align: right; /* יישור לימין עבור עברית */
+    padding-left: 1rem; /* רווח בין התווית לשדה */
+}
+
+/* שדות קלט (InputText) */
+.p-inputtext {
+    width: 100% !important; /* רוחב מלא בתוך הקונטיינר שלו */
+    max-width: 250px; /* רוחב מקסימלי סביר לשדה קלט */
+    padding: 0.8rem 1rem; /* ריווח פנימי נוח */
+    border: 1px solid #ced4da; /* גבול עדין */
+    border-radius: 6px; /* פינות מעוגלות לשדות */
+    font-size: 1rem; /* גודל פונט סטנדרטי */
+    color: #333333;
+    transition: border-color 0.2s, box-shadow 0.2s; /* אנימציה למעבר */
+}
+
+.p-inputtext:focus {
+    border-color: #007bff; /* צבע גבול בכחול בעת מיקוד */
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* צל מיקוד עדין */
+    outline: 0 none; /* הסרת מתאר ברירת מחדל */
+}
+
+/* קונטיינר של שדה קלט ותווית (flex-wrap justify-content-center) */
+.flex.flex-wrap.justify-content-center.align-items-center.gap-2 {
+    width: 100%;
+    max-width: 400px; /* רוחב מקסימלי לקבוצת תווית וקלט */
+    margin-bottom: 1rem; /* רווח בין קבוצות שדות */
+    direction: rtl; /* יישור לימין עבור כל השדה והתווית יחד בעברית */
+}
+/* ודא שהתווית עדיין יושבת מימין לשדה בתוך הקונטיינר RTL */
+.flex.flex-wrap.justify-content-center.align-items-center.gap-2 label {
+    order: 2; /* הופך את סדר התווית והשדה - התווית תופיע שנייה (ימינה) */
+}
+.flex.flex-wrap.justify-content-center.align-items-center.gap-2 .p-inputtext {
+    order: 1; /* הופך את סדר התווית והשדה - השדה יופיע ראשון (שמאלה) */
+}
+
+
+/* כפתורים (Button) */
+.p-button {
+    padding: 0.8rem 1.5rem; /* ריווח פנימי גדול יותר */
+    font-size: 1.1rem; /* גודל פונט גדול יותר */
+    border-radius: 8px; /* פינות מעוגלות יפות יותר */
+    font-weight: 600; /* בולד */
+    transition: all 0.2s ease-in-out; /* אנימציה למעבר */
+}
+
+/* כפתור התחברות (Login Button) */
+.p-button.p-button-primary { /* ברירת המחדל של PrimeReact */
+    background-color: #007bff; /* כחול בסיסי */
+    border-color: #007bff;
+}
+
+.p-button.p-button-primary:hover {
+    background-color: #0056b3; /* כחול כהה יותר בריחוף */
+    border-color: #0056b3;
+}
+
+/* כפתור הרשמה (Sign Up Button) */
+.p-button.p-button-success {
+    background-color: #28a745; /* ירוק יפה */
+    border-color: #28a745;
+}
+
+.p-button.p-button-success:hover {
+    background-color: #218838; /* ירוק כהה יותר בריחוף */
+    border-color: #218838;
+}
+
+/* מפריד (Divider) */
+.p-divider-vertical {
+    height: 100%; /* וודא שהמפריד האנכי תופס את כל הגובה */
+    display: flex;
+    align-items: center;
+}
+
+.p-divider-content {
+    background-color: #ffffff; /* רקע לבן לטקסט "או" */
+    padding: 0 1rem; /* רווח סביב הטקסט "או" */
+    color: #6c757d; /* צבע אפור לטקסט "או" */
+    font-weight: bold;
+}
+
+/* הודעת שגיאה */
+.p-error {
+    color: #dc3545; /* אדום לשגיאות */
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+

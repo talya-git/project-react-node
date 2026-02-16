@@ -1,0 +1,166 @@
+/* src/css/Navigation.css */
+
+/* הקונטיינר הראשי של סרגל הניווט */
+.navigation-container {
+    display: flex;
+    align-items: center; /* ממורכז אנכית */
+    background-color: #fff; /* רקע לבן */
+    padding: 10px 30px; /* ריפוד פנימי, 30px מהצדדים */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* צל עדין בתחתית הסרגל */
+    font-family: Arial, sans-serif; /* גופן כללי */
+    min-height: 70px; /* גובה מינימלי לסרגל */
+    direction: rtl; /* יישור מימין לשמאל עבור כל הסרגל */
+    position: sticky; /* נשאר מקובע למעלה בגלילה */
+    top: 0;
+    z-index: 1000; /* ודא שהסרגל מעל שאר התוכן */
+    flex-wrap: nowrap; /* מונע שבירת שורה כברירת מחדל במסכים גדולים */
+    gap: 15px; /* מרווח בין פריטי הניווט הראשיים */
+}
+
+/* סגנון בסיסי לכל קישורי ה-NavLink הרגילים */
+.navigation-container > a:not(.cart-icon-link):not(.social-icons) {
+    text-decoration: none; /* הסרת קו תחתון */
+    color: #333; /* צבע טקסט קישורים */
+    font-size: 16px; /* גודל גופן לקישורים */
+    font-weight: normal;
+    padding: 8px 12px; /* ריפוד פנימי לקישורים */
+    transition: color 0.3s ease;
+    white-space: nowrap; /* מונע שבירת שורה בקישורים */
+    flex-shrink: 0; /* מונע התכווצות */
+}
+
+.navigation-container > a:hover {
+    color: #000; /* צבע שחור בריחוף */
+}
+
+/* סגנון כפתור "לקנייה אונליין" (זהו קישור ה-Basket ב-JS שלך) */
+.navigation-container > a[href="/Basket"].cart-icon-link {
+    background-color: #000; /* רקע שחור */
+    color: #fff; /* טקסט לבן */
+    padding: 10px 18px; /* ריפוד גדול יותר */
+    border-radius: 5px; /* פינות מעוגלות */
+    display: flex;
+    align-items: center;
+    gap: 8px; /* מרווח בין האייקון לטקסט */
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 0; /* מונע התכווצות */
+}
+
+.navigation-container > a[href="/Basket"].cart-icon-link:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+/* סגנון אייקון סל הקניות בתוך הכפתור */
+.navigation-container > a[href="/Basket"].cart-icon-link svg {
+    fill: currentColor; /* יורש את צבע הטקסט (לבן) */
+}
+
+/* סגנון ל"צור קשר" - אם הוא צריך להיראות כמו כפתור עם מסגרת */
+.navigation-container > a[to="/Contact"] {
+    border: 1px solid #ccc; /* גבול עדין */
+    border-radius: 5px;
+    padding: 8px 15px;
+}
+
+.navigation-container > a[to="/Contact"]:hover {
+    background-color: #f0f0f0;
+}
+
+/* עוטף תפריט "מוצרים" נפתח */
+.products-menu-wrapper {
+    position: relative;
+    display: flex; /* כדי למרכז את הקישור הראשי */
+    align-items: center;
+    flex-shrink: 0; /* מונע התכווצות */
+}
+
+.products-main-link {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    font-weight: normal;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+.AllLinkProducts {
+    position: absolute;
+    top: 100%; /* ממוקם מתחת לקישור הראשי */
+    right: 0; /* מיישר לימין (בגלל RTL) */
+    background-color: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column; /* פריטים אחד מתחת לשני */
+    min-width: 160px; /* רוחב מינימלי לתפריט */
+    z-index: 1001; /* ודא שהתפריט מעל שאר האלמנטים */
+    padding: 10px 0;
+}
+
+.LinkProducts {
+    text-decoration: none;
+    color: #333;
+    padding: 8px 15px;
+    font-size: 15px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    text-align: right; /* יישור לימין בתוך התפריט */
+}
+
+.LinkProducts:hover {
+    background-color: #f0f0f0;
+    color: #000;
+}
+
+/* הלוגו והאייקונים החברתיים - ממוקמים בקצה השמאלי */
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* מרווח בין אייקונים חברתיים */
+    order: 12; /* דוחף את הקבוצה הזו הכי שמאלה (מספר גבוה ב-RTL) */
+    margin-inline-end: auto; /* דוחף את הקבוצה הזו עד הקצה השמאלי, ויוצר רווח בינה לבין שאר הפריטים */
+    margin-inline-start: 20px; /* מרווח מהקצה השמאלי של המסך */
+    flex-shrink: 0; /* מונע התכווצות */
+}
+
+.social-icons .logo-image {
+    height: 65px; /* גובה הלוגו - הוגדל מ-55px ל-65px */
+    margin-inline-end: 20px; /* מרווח בין הלוגו לאייקון הפייסבוק הראשון */
+}
+
+.social-icons .social-icon-link {
+    color: #555;
+    font-size: 20px;
+    transition: color 0.3s ease;
+}
+
+.social-icons .social-icon-link:hover {
+    color: #000;
+}
+
+/* קביעת סדר הפריטים באמצעות 'order' כדי להתאים לתמונה */
+/* סדר הפריטים בתמונה מימין לשמאל:
+   בית (אם קיים) -> אודות -> אולמות תצוגה -> מוצרים -> מותגים -> אדריכלים -> פרוייקטים -> דרושים -> צור קשר -> לקנייה אונליין -> אייקונים חברתיים -> לוגו
+   הערה: "התחברות" ו"הרשמה" לא נראים בתמונה הראשית, נמקם אותם אחרי "דרושים" ולפני "צור קשר"
+*/
+
+/* קישורים מימין לשמאל, לפי התמונה */
+/* ה-order הגבוה יותר יהיה שמאלה יותר ב-RTL */
+.navigation-container > a[to="/About"] { order: 1; } /* אודות */
+.navigation-container > a[to="/Showrooms"] { order: 2; } /* אולמות תצוגה */
+.products-menu-wrapper { order: 3; } /* מוצרים */
+.navigation-container > a[to="/Brands"] { order: 4; } /* מותגים */
+.navigation-container > a[to="/Architects"] { order: 5; } /* אדריכלים */
+.navigation-container > a[to="/Projects"] { order: 6; } /* פרוייקטים */
+.navigation-container > a[to="/Jobs"] { order: 7; } /* דרושים */
+.navigation-container > a[to="/Login"] { order: 8; } /* התחברות */
+.navigation-container > a[to="/Register"] { order: 9; } /* הרשמה */
+.navigation-container > a[to="/Contact"] { order: 10; } /* צור קשר */
+.navigation-container > a[href="/Basket"].cart-icon-link { order: 11; } /* לקנייה אונליין */
+/* .social-icons כבר עם order: 12 */
+

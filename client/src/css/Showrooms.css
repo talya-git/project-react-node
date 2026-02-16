@@ -1,0 +1,55 @@
+.showroom-header-container {
+    background-color: #f1f1f1; /* צבע רקע של הכותרת */
+    padding: 15px; /* ריווח פנימי */
+    border-radius: 8px; /* פינות מעוגלות */
+    margin: 10px 0; /* רווח בין סניפים */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* צל קל */
+    display: flex;
+    justify-content: space-between; /* מפזר את הכותרות עם רווחים */
+    align-items: center; /* מרכז את התוכן אנכית */
+}
+
+.more-button {
+    background-color: #007bff; /* צבע כפתור */
+    color: white; /* צבע טקסט בכפתור */
+    border: none; /* ללא גבול */
+    border-radius: 5px; /* פינות מעוגלות */
+    padding: 8px 12px; /* ריווח פנימי */
+    cursor: pointer; /* מצביע יד */
+    transition: background-color 0.3s; /* מעבר חלק */
+}
+
+.more-button:hover {
+    background-color: #0056b3; /* צבע כפתור בריחוף */
+}
+
+.allMore {
+    padding: 10px; /* ריווח פנימי של המידע הנוסף */
+    border: 1px solid #ddd; /* גבול של התיבה */
+    border-radius: 8px; /* פינות מעוגלות */
+    margin-top: 10px; /* רווח מעל התיבה */
+    background-color: #fafafa; /* צבע רקע של המידע הנוסף */
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between; /* מפזר את העמודות עם רווחים */
+    margin-top: 10px; /* רווח בין שורות המידע */
+}
+
+.info-column {
+    flex: 1; /* כל עמודה תיקח מקום שווה */
+    margin-right: 10px; /* רווח בין העמודות */
+}
+
+.info-column:last-child {
+    margin-right: 0; /* לא להוסיף רווח לעמודה האחרונה */
+}
+
+h2, h3 {
+    margin: 0; /* להפסיק מרווחים אוטומטיים */
+}
+
+p {
+    margin: 5px 0; /* מרווח מתחת לפסקאות */
+}

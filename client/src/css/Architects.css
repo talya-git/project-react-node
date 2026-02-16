@@ -1,0 +1,85 @@
+/* Architects.css */
+
+.architects-section {
+  text-align: center; /* יישור הכותרת למרכז */
+  padding: 40px 20px;
+  background-color: #f9f9f9; /* רקע עדין לסקשן */
+}
+
+.section-title {
+  font-size: 2.5em;
+  color: #333;
+  margin-bottom: 40px;
+  position: relative;
+  display: inline-block; /* כדי שהפס התחתון יהיה ברוחב הכותרת */
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60%; /* רוחב הקו התחתון */
+  height: 3px;
+  background-color: #007bff; /* צבע הקו התחתון */
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+
+.architects-grid-container {
+  display: grid;
+  /* יצור 3 עמודות עם רוחב מינימלי של 280px לכל כרטיס, ויגלוש לעמודות נוספות */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px; /* רווח בין הכרטיסים */
+  max-width: 1200px;
+  margin: 0 auto; /* ממקם את הגריד במרכז */
+}
+
+.architect-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden; /* מבטיח שהתמונה לא תגלוש מחוץ לפינות המעוגלות */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* אנימציה במעבר עכבר */
+  display: flex;
+  flex-direction: column; /* מסדר את האלמנטים בתוך הכרטיס אנכית */
+  align-items: center; /* ממקם את התוכן במרכז הכרטיס */
+  padding: 20px;
+}
+
+.architect-card:hover {
+  transform: translateY(-5px); /* אפקט קפיצה קלה במעבר עכבר */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.architect-image {
+  width: 150px; /* גודל התמונה של האדריכל */
+  height: 150px;
+  border-radius: 50%; /* הופך את התמונה לעיגול */
+  object-fit: cover; /* מבטיח שהתמונה תמלא את העיגול בלי עיוותים */
+  border: 4px solid #007bff; /* מסגרת כחולה מסביב לתמונה */
+  margin-bottom: 15px;
+}
+
+.architect-info {
+  text-align: center;
+  width: 100%; /* כדי לוודא שהטקסט מתפרש על כל רוחב הכרטיס */
+}
+
+.architect-name {
+  font-size: 1.5em;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.architect-experience {
+  font-size: 1em;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.architect-description {
+  font-size: 0.9em;
+  color: #555;
+  line-height: 1.5;
+}
+

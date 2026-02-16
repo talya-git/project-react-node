@@ -1,0 +1,103 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    direction: rtl; 
+    box-sizing: border-box;
+}
+
+.main-title {
+    font-size: 24px;
+    color: #888;
+    text-align: center;
+    width: 100%;
+    margin: 50px auto 60px auto;
+    font-weight: normal;
+}
+
+.about-section-container {
+    display: flex;
+    flex-direction: row-reverse; 
+    justify-content: center;
+    align-items: flex-start;
+    width: 1600px;
+    padding: 0 20px;
+    gap: 20px;
+}
+
+.about-section-container .about-image { 
+    flex-basis: 45%; 
+    max-width: 45%; 
+    height: auto; 
+}
+
+
+.about-text-content {
+    flex: 1;
+    max-width: 55%; 
+    text-align: right;
+}
+
+.about-text-content h2 {
+    font-size: 28px;
+    color: #444;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-weight: bold;
+    position: relative;
+    padding-bottom: 10px;
+    width: 100%;
+}
+
+/* קו תחתון לכותרת המשנה */
+.about-text-content h2::after {
+    content: '';
+    display: block;
+    width: 70px;
+    height: 3px;
+    background-color: #007bff;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+.about-text-content h3 {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #555;
+    margin-top: 0;
+    margin-bottom: 30px;
+    width: 100%;
+    font-weight: normal;
+}
+
+.dunam {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    direction: rtl;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.dunam .d1 {
+    font-size: 28px;
+    color: #444;
+    margin: 0;
+    padding: 0;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.dunam .d1::after {
+    content: none;
+}
+
+.dunam .d2 {
+    font-size: 38px;
+    color: #007bff;
+    transform: translateY(2px);
+}

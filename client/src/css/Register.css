@@ -1,0 +1,85 @@
+/* כללי גוף כלליים */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5; /* רקע בהיר כללי */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* העיצוב הכללי של דף ההרשמה - הקונטיינר הלבן */
+.registerPage {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px; /* רוחב מוגבל כמו בתמונה */
+    text-align: center;
+    box-sizing: border-box; /* לוודא שהפאדינג לא יגרום לחריגה ברוחב */
+}
+
+/* כותרת הטופס "הרשמה" */
+.registerPage h2 {
+    color: #333;
+    font-size: 2em; /* גודל גופן גדול יותר לכותרת */
+    margin-bottom: 30px; /* רווח מתחת לכותרת */
+    font-weight: bold; /* הדגשה */
+    text-align: right; /* יישור לימין, כמו בתמונה המקורית של SIGN IN */
+}
+
+/* קבוצת שדות הטופס (label + input) */
+.formGroup {
+    margin-bottom: 20px; /* רווח בין קבוצות שדות */
+    text-align: right; /* יישור לימין עבור תווית השדה */
+}
+
+/* התוויות של שדות הקלט */
+.formGroup label {
+    display: block; /* כדי שהתווית תתפוס שורה משלה */
+    color: #555;
+    font-size: 0.9em;
+    margin-bottom: 8px; /* רווח קטן בין התווית לשדה הקלט */
+    font-weight: bold; /* הדגשה עדינה */
+}
+
+/* שדות הקלט עצמם */
+.formInput {
+    width: calc(100% - 20px); /* רוחב מלא פחות פאדינג */
+    padding: 12px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1em;
+    color: #333;
+    outline: none; /* הסרת קו מתאר בעת מיקוד */
+    transition: border-color 0.3s ease; /* אנימציה עדינה למעבר צבע הגבול */
+    direction: rtl; /* יישור טקסט לימין עבור עברית */
+    text-align: right; /* יישור טקסט לימין */
+}
+
+.formInput:focus {
+    border-color: #66afcc; /* שינוי צבע גבול בעת מיקוד */
+}
+
+/* כפתור ההרשמה */
+.registerButton {
+    background-color: #2e7d32; /* ירוק כהה, דומה לכפתור ה-Sign In */
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* אנימציה עדינה למעבר צבע רקע */
+    width: 100%; /* רוחב מלא של הכפתור */
+    margin-top: 25px; /* רווח מעל הכפתור */
+    text-align: center;
+}
+
+.registerButton:hover {
+    background-color: #215c24; /* ירוק כהה יותר בריחוף */
+}
+

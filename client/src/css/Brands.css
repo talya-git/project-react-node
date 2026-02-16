@@ -1,0 +1,21 @@
+.all-image-brands {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); /* כמה שיכנס בשורה */
+    gap: 16px; /* רווח בין תמונות */
+    padding: 20px;
+    justify-items: center; /* ממרכז כל תמונה בתוך התא */
+  }
+  
+  .brands-image {
+    width: 100px;
+    height: auto;
+    object-fit: contain; 
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+  }
+  
+  .brands-image:hover {
+    transform: scale(1.05);
+  }
+  
